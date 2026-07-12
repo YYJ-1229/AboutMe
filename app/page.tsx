@@ -1,65 +1,77 @@
-import Image from "next/image";
+import { profile, projects, log, skills } from "@/data/profile";
+import ProjectCard from "@/components/ProjectCard";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section id="top" className="section">
+        <h1 className="hero-thesis">
+          현장의 흐름을,
+          <br /> <span className="accent">데이터 구조</span>로 옮깁니다.
+        </h1>
+        <p className="hero-sub">
+          봉제 생산 MES를 개발·운영하며 인도네시아·베트남 법인에 시스템을
+          전개했습니다. <br />
+          기능을 그리기 전에 데이터가 어디서 생기는지부터 확인하고, <br />
+          사용자가 일하는 동선에 맞춰 설계합니다.
+        </p>
+        <div className="hero-links">
+          <a href={profile.github}>GitHub</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Work */}
+      <section id="work" className="section">
+        <p className="eyebrow">작업 / Selected work</p>
+        <div className="projects">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Log */}
+      <section id="log" className="section">
+        <p className="eyebrow">경력 / git log --oneline</p>
+        <div className="log">
+          {log.map((entry) => (
+            <div
+              key={entry.hash}
+              className={`log-row${entry.current ? " current" : ""}`}
+            >
+              <span className="log-hash">{entry.hash}</span>
+              <span className="log-date">{entry.date}</span>
+              <span className="log-msg">{entry.message}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Stack */}
+      <section id="stack" className="section">
+        <p className="eyebrow">기술 / Stack</p>
+        <div className="skills">
+          {skills.map((group) => (
+            <div key={group.group} className="skill-group">
+              <h3>{group.group}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="section">
+        <p className="eyebrow">연락 / Say hello</p>
+        <a href={`mailto:${profile.email}`} className="contact-mail">
+          {profile.email}
+        </a>
+      </section>
+    </>
   );
 }
